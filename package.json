@@ -15,20 +15,17 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@wordpress/env": "^12.1.0",
     "autoprefixer": "^10.7.1",
-    "gulp": "^4.0.2",
+    "gulp": "^5.0.1",
     "gulp-autoprefixer": "^10.0.0",
     "gulp-clean-css": "^4.3.0",
     "gulp-concat": "^2.6.1",
-    "gulp-jsmin": "^0.1.5",
-    "gulp-merge-media-queries": "^0.2.1",
     "gulp-plumber": "^1.2.1",
     "gulp-postcss": "^10.0.0",
     "gulp-rename": "^2.1.0",
-    "gulp-sass": "^6.0.1"
-  },
-  "dependencies": {
-    "@wordpress/env": "^12.1.0",
+    "gulp-sass": "^6.0.1",
+    "gulp-terser": "^2.1.0",
     "sass": "^1.105.0"
   }
 }
