@@ -15,7 +15,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@wordpress/env": "^12.1.0",
+    "@wordpress/env": "^12.3.0",
     "autoprefixer": "^10.7.1",
     "gulp": "^5.0.1",
     "gulp-autoprefixer": "^10.0.0",
