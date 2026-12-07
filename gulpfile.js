@@ -2,10 +2,9 @@ const fs = require('fs');
 const gulp = require('gulp');
 const rename = require('gulp-rename');
 const concat = require('gulp-concat');
-const jsmin = require('gulp-jsmin');
+const terser = require('gulp-terser');
 const plumber = require('gulp-plumber');
 const sass = require('gulp-sass')(require('sass'));
-const cmq = require('gulp-merge-media-queries');
 const autoprefixer = require('autoprefixer');
 const cleanCss = require('gulp-clean-css');
 const postcss = require('gulp-postcss');
@@ -20,7 +19,6 @@ const sassTask = () => {
     }))
     .pipe(sass().on('error', sass.logError))
     .pipe(postcss([ autoprefixer() ]))
-    // .pipe(cmq({ log: true })) // 必要に応じて
     // .pipe(cleanCss()) // 必要に応じて
     .pipe(gulp.dest('./css'));
 };
@@ -42,7 +40,8 @@ const scripts = () => {
 const jsMin = () => {
   return gulp.src('./js/biz-vektor.js')
     .pipe(plumber())
-    .pipe(jsmin())
+    // 空白・コメントの除去のみ（旧 gulp-jsmin 相当）。変数名の短縮や式の書き換えは行わない
+    .pipe(terser({ compress: false, mangle: false }))
     .pipe(rename({ suffix: '-min' }))
     .pipe(gulp.dest('./js'));
 };
@@ -121,7 +120,7 @@ const distCopy = () => {
       "!./module_panList_old.php",
       "!./vendor/**/gulpfile.js",
       "!./vendor/**/config.php"
-    ], { base: './' })
+    ], { base: './', encoding: false }) // gulp 5 は既定で UTF-8 として読むため、画像・フォントを壊さないよう無変換にする
     .pipe(gulp.dest('dist/biz-vektor'));
 };
 
